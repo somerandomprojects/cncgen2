@@ -1,0 +1,24 @@
+[package]
+name = "cnc_view"
+description = "Presentation: models in motion, effects, sound, HUD, minimap, pointer, camera and input"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+binrw.workspace = true
+bevy = { workspace = true, features = ["default"] }
+mlua.workspace = true
+schemars.workspace = true
+serde.workspace = true
+cnc_assets = { workspace = true, features = ["render"] }
+cnc_ui.workspace = true
+cnc_luaui.workspace = true
+cnc_sim.workspace = true
+
+[features]
+dev = ["cnc_sim/dev"]
+
+[lints]
+workspace = true

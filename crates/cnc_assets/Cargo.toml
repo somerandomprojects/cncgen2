@@ -1,0 +1,27 @@
+[package]
+name = "cnc_assets"
+description = "Meshes, textures, animation, audio, levels, terrain and lighting from C&C (2013) data, for Bevy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cnc_fb.workspace = true
+anyhow.workspace = true
+bevy = { workspace = true, features = ["bevy_log"] }
+binrw.workspace = true
+flate2.workspace = true
+half.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+quick-xml.workspace = true
+bincode.workspace = true
+
+[features]
+default = ["render"]
+# Meshes, textures, materials, shaders, audio and level drawing; without it only the data the
+# simulation reads (navigation, heights, skeletons and clip lengths, mesh bounds, strings).
+render = ["bevy/default"]
+
+[lints]
+workspace = true

@@ -1,0 +1,9 @@
+{
+	// One global namespace for both: CI checks `ui/` and the scripts against their own file.
+	"luau-lsp.types.definitionFiles": {
+		"@game": "ui/types/game.d.luau",
+		"@script": "types/script.d.luau"
+	},
+	"luau-lsp.platform.type": "standard",
+	"luau-lsp.sourcemap.enabled": false
+}

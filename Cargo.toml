@@ -1,0 +1,95 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+anyhow = "1.0.105"
+# Each crate asks for the Bevy it needs: the simulation and the data readers only the core
+# (ECS, app, math, transform, time, log); everything that draws, plays or shows UI the defaults.
+bevy = { version = "0.20", default-features = false, features = ["serialize"] }
+bincode = { version = "2", features = ["serde"] }
+cordic = "0.1.5"
+binrw = "0.15.2"
+dirs = "7.0.0"
+fixed = { version = "1.30", default-features = false, features = ["serde"] }
+flate2 = "1.1.11"
+half = "2.7.1"
+mlua = { version = "0.12", features = ["luau", "serialize"] }
+quick-xml = { version = "0.42.0", features = ["serialize", "overlapped-lists"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_bytes = "0.11.19"
+serde_json = "1"
+schemars = { version = "1.2.3", features = ["preserve_order"] }
+serde_path_to_error = "0.1"
+tempfile = "3.27.0"
+cnc_fb = { path = "crates/cnc_fb" }
+cnc_assets = { path = "crates/cnc_assets", default-features = false }
+cnc_ui = { path = "crates/cnc_ui" }
+cnc_luaui = { path = "crates/cnc_luaui" }
+cnc_sim = { path = "crates/cnc_sim" }
+cnc_view = { path = "crates/cnc_view" }
+cnc_script = { path = "crates/cnc_script" }
+
+# Bevy systems take many parameters and nested query types by design.
+[workspace.lints.clippy]
+type_complexity = "allow"
+too_many_arguments = "allow"
+
+[package]
+name = "rts_proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bevy = { workspace = true, features = ["default"] }
+binrw.workspace = true
+mlua.workspace = true
+schemars.workspace = true
+cnc_fb.workspace = true
+cnc_assets = { workspace = true, features = ["render"] }
+cnc_ui.workspace = true
+cnc_luaui.workspace = true
+cnc_sim = { workspace = true, features = ["load"] }
+cnc_view.workspace = true
+cnc_script.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+cnc_sim = { workspace = true, features = ["load"] }
+flate2.workspace = true
+tempfile.workspace = true
+bincode.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Development only: links Bevy as a shared library so rebuilds relink a small binary.
+dev = ["bevy/dynamic_linking", "cnc_script/dev"]
+
+# Our crates compile fast and stay debuggable; dependencies are optimised once and cached.
+[profile.dev]
+opt-level = 0
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+# The decoders run on every start-up and change rarely, so they're optimised too.
+[profile.dev.package.cnc_fb]
+opt-level = 3
+
+[profile.dev.package.cnc_assets]
+opt-level = 3
+
+[profile.dev.package.cnc_sim]
+opt-level = 3

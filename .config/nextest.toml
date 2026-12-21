@@ -1,0 +1,6 @@
+# The fast suite leaves out the tests that read the game data; `--profile data` runs only those.
+[profile.default]
+default-filter = "not (binary(all) & test(/^data::/))"
+
+[profile.data]
+default-filter = "binary(all) & test(/^data::/)"

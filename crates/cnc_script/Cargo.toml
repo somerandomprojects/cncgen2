@@ -1,0 +1,23 @@
+[package]
+name = "cnc_script"
+description = "Luau scenario scripts and game modes, and the pacing of headless runs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["default"] }
+mlua.workspace = true
+schemars.workspace = true
+serde.workspace = true
+cnc_luaui.workspace = true
+cnc_view.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[features]
+dev = ["cnc_view/dev"]
+
+[lints]
+workspace = true

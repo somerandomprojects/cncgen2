@@ -1,0 +1,16 @@
+[package]
+name = "cnc_ui"
+description = "UTFWin layout parsing and reference rendering"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cnc_assets = { workspace = true, features = ["render"] }
+anyhow.workspace = true
+bevy = { workspace = true, features = ["default"] }
+quick-xml.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,54 @@
+wrappers = { cargo = { command = "mbx", env = { MBX_CARGO_SHIM_MODE = "1" } } }
+[tools]
+mr-boxington = { version = "2.2.0", workflow = "release.yml@refs/heads/main" }
+rust = { version = "1.97.1", mr_boxington = true }
+"github:JohnnyMorganz/luau-lsp" = "1.71.0"
+"github:JohnnyMorganz/StyLua" = "2.7.0"
+"github:nextest-rs/nextest" = { version = "0.9.154", version_prefix = "cargo-nextest-" }
+
+[tasks.dev]
+description = "Build and run the game for development: Bevy as a shared library, fast incremental builds"
+run = "cargo xtask run"
+
+[tasks.dev-build]
+description = "Development build; target/debug/rts_proto.exe also starts from Explorer"
+run = "cargo xtask build"
+
+[tasks.build]
+description = "Optimised build of the game"
+run = "cargo build --release"
+
+[tasks.fmt]
+description = "Format Rust and Luau"
+run = ["cargo fmt --all", "stylua ."]
+
+[tasks.lint]
+description = "Check formatting, clippy lints and the Luau types"
+run = [
+    "cargo fmt --all --check",
+    "stylua --check .",
+    "cargo clippy --locked --workspace --all-targets --features dev -- -D warnings",
+    "luau-lsp analyze --no-flags-enabled --platform=standard --definitions=@game=ui/types/game.d.luau --ignore=**/types/** ui",
+    "luau-lsp analyze --no-flags-enabled --platform=standard --definitions=@script=types/script.d.luau scenarios modes",
+]
+
+[tasks.test]
+description = "Fast tests: unit tests and the integration tests that need no game data"
+run = "cargo nextest run --locked --workspace --features dev"
+
+[tasks.test-data]
+description = "Run the integration tests against the game data in CNC_DATA"
+env = { CNC_REQUIRE_DATA = "1" }
+run = "cargo nextest run --locked --features dev --profile data"
+
+[tasks.scenarios]
+description = "Run scenario scripts headless in parallel: mise run scenarios -- move_* -j 8"
+run = "cargo xtask scenarios"
+
+[tasks.nightly]
+description = "Slow checks: data tests, every scenario and (with CNC_GAME) pixel-match; writes target/nightly/report.txt"
+run = "cargo xtask nightly -j 8"
+
+[tasks.ci]
+description = "Everything CI runs"
+depends = ["lint", "test"]

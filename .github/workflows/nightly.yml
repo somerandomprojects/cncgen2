@@ -1,0 +1,50 @@
+name: Nightly
+
+# The slow checks (data tests, every scenario, pixel-match) need the game's data, which can't be
+# in the repository, so this runs on a self-hosted runner where it is installed: the runner's
+# environment sets CNC_DATA to the game's Data directory (and CNC_GAME to the install directory
+# for the pixel-match comparison, which also needs RenderDoc). Without CNC_DATA it does nothing.
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  nightly:
+    runs-on: [self-hosted, cnc-data]
+    timeout-minutes: 180
+    steps:
+      - id: data
+        shell: bash
+        run: |
+          if [ -n "${CNC_DATA:-}" ] && [ -d "$CNC_DATA" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::CNC_DATA isn't set on this runner; skipping the nightly checks"
+          fi
+      - if: steps.data.outputs.present == 'true'
+        uses: actions/checkout@v5
+        with:
+          ref: master
+          persist-credentials: false
+      - if: steps.data.outputs.present == 'true'
+        uses: jdx/mise-action@v3
+      - if: steps.data.outputs.present == 'true'
+        shell: bash
+        run: mise run nightly
+      - if: always() && steps.data.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-report
+          path: |
+            target/nightly/report.txt
+            target/nightly/scenarios/*/log.txt
+            target/nightly/scenarios/*/shots/**
+          if-no-files-found: ignore

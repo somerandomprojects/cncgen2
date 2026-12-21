@@ -1,0 +1,19 @@
+[package]
+name = "cnc_luaui"
+description = "React-like UI framework: Luau components, hooks and bindings reconciled into Bevy UI nodes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cnc_assets = { workspace = true, features = ["render"] }
+cnc_ui.workspace = true
+bevy = { workspace = true, features = ["default"] }
+mlua.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_path_to_error.workspace = true
+
+[lints]
+workspace = true

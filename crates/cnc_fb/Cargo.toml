@@ -1,0 +1,20 @@
+[package]
+name = "cnc_fb"
+description = "Frostbite 2 container, EBX and blueprint readers for C&C (2013) data"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bevy.workspace = true
+bincode.workspace = true
+binrw.workspace = true
+dirs.workspace = true
+flate2.workspace = true
+half.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,14 @@
+# Camera poses the harness captures the original at and renders ours at.
+# <level> <pose> <look-at x y z> in game metres. The original keeps its start yaw and zoom (the
+# farthest: 150 m at 52°); `RtsClient.setCameraLookAt` moves it, and the captured view matrix is
+# what our render uses.
+kapukai center 0 20 0
+kapukai east 100 20 0
+kapukai shanties -60 20 -35
+kapukai road -115 20 60
+kapukai base 140 20 -175
+monsoon center 0 20 0
+monsoon west -120 20 40
+monsoon base 115 20 -340
+monsoon east 270 20 -235
+monsoon branches -120 20 -400

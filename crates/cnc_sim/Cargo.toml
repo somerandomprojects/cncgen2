@@ -1,0 +1,25 @@
+[package]
+name = "cnc_sim"
+description = "The game's state and rules: units, orders, movement, combat, economy, production, powers, fog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bevy = { workspace = true, features = ["bevy_log"] }
+serde.workspace = true
+cnc_fb.workspace = true
+cnc_assets.workspace = true
+fixed.workspace = true
+cordic.workspace = true
+
+[features]
+dev = ["bevy/dynamic_linking"]
+# `GameData::load`: reading a whole level, which takes the asset crate's level loading.
+load = ["cnc_assets/render"]
+# The simulation's numbers as `f32` instead of fixed point, to compare the two (see `num`).
+float-sim = []
+
+[lints]
+workspace = true

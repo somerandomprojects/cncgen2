@@ -1,0 +1,14 @@
+# The simulation computes in `num::Num` (fixed point) so it gives the same state on every
+# platform: floats appear only at the conversion boundary (`num`, `pose`). Hash containers iterate
+# in a per-run random order; only `lookup` wraps one, without iteration.
+disallowed-types = [
+    { path = "f32", reason = "the simulation computes in `num::Num`; convert at the boundary (`num`)" },
+    { path = "f64", reason = "the simulation computes in `num::Num`; convert at the boundary (`num`)" },
+    { path = "bevy::math::Vec2", reason = "use `num::Vec2n`" },
+    { path = "bevy::math::Vec3", reason = "use `num::Vec3n`" },
+    { path = "bevy::math::Quat", reason = "the simulation keeps yaw as `num::Angle`" },
+    { path = "std::collections::HashMap", reason = "iteration order isn't deterministic: use BTreeMap/BTreeSet, or `LookupMap` for lookup-only maps" },
+    { path = "std::collections::HashSet", reason = "iteration order isn't deterministic: use BTreeMap/BTreeSet, or `LookupMap` for lookup-only maps" },
+    { path = "bevy::platform::collections::HashMap", reason = "iteration order isn't deterministic: use BTreeMap/BTreeSet, or `LookupMap` for lookup-only maps" },
+    { path = "bevy::platform::collections::HashSet", reason = "iteration order isn't deterministic: use BTreeMap/BTreeSet, or `LookupMap` for lookup-only maps" },
+]

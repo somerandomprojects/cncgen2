@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/master' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      # Bevy's audio, input and windowing backends link against these.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
+      # Rust and mbx, pinned in mise.toml.
+      - uses: jdx/mise-action@v3
+      # Backs mbx's build cache with the GitHub Actions cache.
+      - uses: jdx/mr-boxington-action@v1
+      # Formatting, clippy and the unit tests. Game-data tests need CNC_DATA and skip themselves here.
+      - run: mise run ci
